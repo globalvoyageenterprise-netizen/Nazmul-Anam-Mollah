@@ -1,0 +1,631 @@
+{
+  "entities": {
+    "SiteConfig": {
+      "title": "SiteConfig",
+      "description": "Configuration documents for site settings, homepage content, biography, and SEO metadata.",
+      "type": "object",
+      "properties": {
+        "configType": {
+          "type": "string",
+          "enum": ["main", "seo", "homepage", "biography", "videos", "ecommerce"],
+          "description": "Discriminator for the configuration document."
+        },
+        "payload": {
+          "type": "object",
+          "description": "Structured configuration fields."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp of the last update."
+        }
+      },
+      "required": ["configType", "payload", "updatedAt"]
+    },
+    "Project": {
+      "title": "Project",
+      "description": "Portfolio project showcase item.",
+      "type": "object",
+      "properties": {
+        "title": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 140,
+          "description": "Project title."
+        },
+        "slug": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 140,
+          "pattern": "^[a-z0-9-]+$",
+          "description": "URL-friendly slug."
+        },
+        "category": {
+          "type": "string",
+          "enum": [
+            "UI/UX Design",
+            "Website Development",
+            "Graphics Design",
+            "Web Applications",
+            "Digital Solutions",
+            "Technology Projects",
+            "Other Creative Projects"
+          ],
+          "description": "Project category."
+        },
+        "summary": {
+          "type": "string",
+          "minLength": 5,
+          "maxLength": 320,
+          "description": "Short summary for cards."
+        },
+        "description": {
+          "type": "string",
+          "minLength": 10,
+          "maxLength": 12000,
+          "description": "Full project case study narrative."
+        },
+        "featuredImage": {
+          "type": "string",
+          "maxLength": 600,
+          "description": "Primary image URL."
+        },
+        "gallery": {
+          "type": "array",
+          "description": "Additional gallery image URLs (max 8)."
+        },
+        "technologies": {
+          "type": "array",
+          "description": "Technologies used (max 15)."
+        },
+        "liveUrl": {
+          "type": "string",
+          "maxLength": 500,
+          "description": "Live project URL."
+        },
+        "sourceUrl": {
+          "type": "string",
+          "maxLength": 500,
+          "description": "Source repository URL."
+        },
+        "completionDate": {
+          "type": "string",
+          "maxLength": 40,
+          "description": "Project completion date."
+        },
+        "featured": {
+          "type": "boolean",
+          "description": "Whether the project is featured on the homepage."
+        },
+        "clientName": {
+          "type": "string",
+          "maxLength": 120,
+          "description": "Client or organization name."
+        },
+        "impactMetric": {
+          "type": "string",
+          "maxLength": 120,
+          "description": "Measured outcome metric."
+        },
+        "orderIndex": {
+          "type": "number",
+          "description": "Display sort index."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["title", "slug", "category", "summary", "description", "featured", "createdAt", "updatedAt"]
+    },
+    "Skill": {
+      "title": "Skill",
+      "description": "Technical or creative expertise entry.",
+      "type": "object",
+      "properties": {
+        "name": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 80
+        },
+        "category": {
+          "type": "string",
+          "enum": ["Design & UX", "Engineering & Web", "Brand & Growth", "Strategy & Leadership"]
+        },
+        "proficiency": {
+          "type": "number",
+          "description": "Proficiency percentage between 0 and 100."
+        },
+        "description": {
+          "type": "string",
+          "maxLength": 240
+        },
+        "orderIndex": {
+          "type": "number"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["name", "category", "proficiency", "updatedAt"]
+    },
+    "BlogPost": {
+      "title": "BlogPost",
+      "description": "Editorial blog article with SEO metadata.",
+      "type": "object",
+      "properties": {
+        "title": {
+          "type": "string",
+          "minLength": 3,
+          "maxLength": 180
+        },
+        "titleBn": {
+          "type": "string",
+          "maxLength": 200
+        },
+        "titleEn": {
+          "type": "string",
+          "maxLength": 200
+        },
+        "slug": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 160,
+          "pattern": "^[a-z0-9-]+$"
+        },
+        "excerpt": {
+          "type": "string",
+          "minLength": 10,
+          "maxLength": 400
+        },
+        "excerptBn": {
+          "type": "string",
+          "maxLength": 500
+        },
+        "excerptEn": {
+          "type": "string",
+          "maxLength": 500
+        },
+        "content": {
+          "type": "string",
+          "minLength": 20,
+          "maxLength": 50000
+        },
+        "contentBn": {
+          "type": "string",
+          "maxLength": 50000
+        },
+        "contentEn": {
+          "type": "string",
+          "maxLength": 50000
+        },
+        "featuredImage": {
+          "type": "string",
+          "maxLength": 600
+        },
+        "featuredImageLink": {
+          "type": "string",
+          "maxLength": 600
+        },
+        "imageAlt": {
+          "type": "string",
+          "maxLength": 200
+        },
+        "postType": {
+          "type": "string",
+          "enum": ["news", "article", "guide", "islamic"]
+        },
+        "category": {
+          "type": "string",
+          "maxLength": 80
+        },
+        "categoryBn": {
+          "type": "string",
+          "maxLength": 80
+        },
+        "categoryEn": {
+          "type": "string",
+          "maxLength": 80
+        },
+        "tags": {
+          "type": "array"
+        },
+        "keywords": {
+          "type": "array"
+        },
+        "seoTitle": {
+          "type": "string",
+          "maxLength": 160
+        },
+        "seoDescription": {
+          "type": "string",
+          "maxLength": 320
+        },
+        "readingTimeMinutes": {
+          "type": "number"
+        },
+        "authorName": {
+          "type": "string",
+          "maxLength": 100
+        },
+        "status": {
+          "type": "string",
+          "enum": ["draft", "scheduled", "published"]
+        },
+        "publishedAt": {
+          "type": "string",
+          "maxLength": 60
+        },
+        "scheduledFor": {
+          "type": "string",
+          "maxLength": 60
+        },
+        "featured": {
+          "type": "boolean"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["title", "slug", "excerpt", "content", "category", "status", "authorName", "createdAt", "updatedAt"]
+    },
+    "BlogComment": {
+      "title": "BlogComment",
+      "description": "Reader comment on a blog article requiring moderation.",
+      "type": "object",
+      "properties": {
+        "postId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_-]+$"
+        },
+        "postSlug": {
+          "type": "string",
+          "maxLength": 160
+        },
+        "authorUid": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128
+        },
+        "authorName": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 100
+        },
+        "content": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 2000
+        },
+        "status": {
+          "type": "string",
+          "enum": ["pending", "approved", "rejected"]
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["postId", "authorUid", "authorName", "content", "status", "createdAt", "updatedAt"]
+    },
+    "ContactMessage": {
+      "title": "ContactMessage",
+      "description": "Contact inquiry submitted by a visitor.",
+      "type": "object",
+      "properties": {
+        "name": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 100
+        },
+        "email": {
+          "type": "string",
+          "format": "email",
+          "maxLength": 160
+        },
+        "subject": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 180
+        },
+        "message": {
+          "type": "string",
+          "minLength": 5,
+          "maxLength": 5000
+        },
+        "status": {
+          "type": "string",
+          "enum": ["unread", "read", "replied"]
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["name", "email", "subject", "message", "status", "createdAt", "updatedAt"]
+    },
+    "NewsletterSubscriber": {
+      "title": "NewsletterSubscriber",
+      "description": "Newsletter subscription entry.",
+      "type": "object",
+      "properties": {
+        "email": {
+          "type": "string",
+          "format": "email",
+          "maxLength": 160
+        },
+        "status": {
+          "type": "string",
+          "enum": ["active", "unsubscribed"]
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["email", "status", "createdAt"]
+    },
+    "MediaAsset": {
+      "title": "MediaAsset",
+      "description": "Uploaded or curated media asset record.",
+      "type": "object",
+      "properties": {
+        "name": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 140
+        },
+        "url": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 600
+        },
+        "mimeType": {
+          "type": "string",
+          "maxLength": 100
+        },
+        "sizeBytes": {
+          "type": "number"
+        },
+        "folder": {
+          "type": "string",
+          "maxLength": 80
+        },
+        "altText": {
+          "type": "string",
+          "maxLength": 200
+        },
+        "uploadedByUid": {
+          "type": "string",
+          "maxLength": 128
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["name", "url", "mimeType", "folder", "uploadedByUid", "createdAt"]
+    },
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "Non-PII user account profile.",
+      "type": "object",
+      "properties": {
+        "uid": {
+          "type": "string",
+          "maxLength": 128
+        },
+        "displayName": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 100
+        },
+        "photoUrl": {
+          "type": "string",
+          "maxLength": 600
+        },
+        "bio": {
+          "type": "string",
+          "maxLength": 400
+        },
+        "role": {
+          "type": "string",
+          "enum": ["user", "admin"]
+        },
+        "isActive": {
+          "type": "boolean"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["uid", "displayName", "role", "isActive", "createdAt", "updatedAt"]
+    },
+    "UserPrivateInfo": {
+      "title": "UserPrivateInfo",
+      "description": "Isolated PII and notification preferences for a user.",
+      "type": "object",
+      "properties": {
+        "email": {
+          "type": "string",
+          "format": "email",
+          "maxLength": 160
+        },
+        "notifyNewsletter": {
+          "type": "boolean"
+        },
+        "notifyCommentReplies": {
+          "type": "boolean"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["email", "notifyNewsletter", "notifyCommentReplies", "updatedAt"]
+    },
+    "SavedItem": {
+      "title": "SavedItem",
+      "description": "User favorite project or bookmarked blog post.",
+      "type": "object",
+      "properties": {
+        "itemId": {
+          "type": "string",
+          "maxLength": 128
+        },
+        "title": {
+          "type": "string",
+          "maxLength": 180
+        },
+        "slug": {
+          "type": "string",
+          "maxLength": 160
+        },
+        "category": {
+          "type": "string",
+          "maxLength": 80
+        },
+        "image": {
+          "type": "string",
+          "maxLength": 600
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["itemId", "title", "createdAt"]
+    },
+    "UserActivity": {
+      "title": "UserActivity",
+      "description": "Account activity audit item for user dashboard.",
+      "type": "object",
+      "properties": {
+        "action": {
+          "type": "string",
+          "maxLength": 80
+        },
+        "targetTitle": {
+          "type": "string",
+          "maxLength": 180
+        },
+        "targetType": {
+          "type": "string",
+          "maxLength": 40
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["action", "targetTitle", "targetType", "createdAt"]
+    },
+    "AnalyticsEvent": {
+      "title": "AnalyticsEvent",
+      "description": "Anonymized page view analytics event.",
+      "type": "object",
+      "properties": {
+        "path": {
+          "type": "string",
+          "maxLength": 200
+        },
+        "pageTitle": {
+          "type": "string",
+          "maxLength": 160
+        },
+        "deviceType": {
+          "type": "string",
+          "enum": ["desktop", "tablet", "mobile"]
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["path", "pageTitle", "deviceType", "createdAt"]
+    }
+  },
+  "firestore": {
+    "/site_config/{configId}": {
+      "schema": "SiteConfig",
+      "description": "Publicly readable brand, homepage, biography, and SEO config documents editable only by admins."
+    },
+    "/projects/{projectId}": {
+      "schema": "Project",
+      "description": "Portfolio projects publicly readable and admin managed."
+    },
+    "/skills/{skillId}": {
+      "schema": "Skill",
+      "description": "Skills and expertise items publicly readable and admin managed."
+    },
+    "/blog_posts/{postId}": {
+      "schema": "BlogPost",
+      "description": "Blog articles; published articles are public while drafts and scheduled posts are admin-only."
+    },
+    "/blog_comments/{commentId}": {
+      "schema": "BlogComment",
+      "description": "Blog comments; approved comments are public, pending/rejected comments require admin or author."
+    },
+    "/contact_messages/{messageId}": {
+      "schema": "ContactMessage",
+      "description": "Visitor contact submissions; write-only for public visitors, read/manage for admins."
+    },
+    "/newsletter_subscribers/{subscriberId}": {
+      "schema": "NewsletterSubscriber",
+      "description": "Newsletter subscribers; write-only for public visitors, read/manage for admins."
+    },
+    "/media_assets/{assetId}": {
+      "schema": "MediaAsset",
+      "description": "Media library metadata managed by admins."
+    },
+    "/users/{userId}": {
+      "schema": "UserProfile",
+      "description": "Public-safe user profile documents with owner/admin access."
+    },
+    "/users/{userId}/private/{docId}": {
+      "schema": "UserPrivateInfo",
+      "description": "PII and notification preferences isolated to owner and admin."
+    },
+    "/users/{userId}/saved_projects/{projectId}": {
+      "schema": "SavedItem",
+      "description": "User favorite portfolio projects."
+    },
+    "/users/{userId}/bookmarks/{postId}": {
+      "schema": "SavedItem",
+      "description": "User bookmarked blog articles."
+    },
+    "/users/{userId}/activities/{activityId}": {
+      "schema": "UserActivity",
+      "description": "User account activity log."
+    },
+    "/analytics_events/{eventId}": {
+      "schema": "AnalyticsEvent",
+      "description": "Anonymized visitor page view events."
+    }
+  }
+}
